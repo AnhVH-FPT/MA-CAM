@@ -10,7 +10,7 @@ make_revision_figures.py - method illustration added in the VJCS revision (26/11
                       row 2: the regions deleted in the faithfulness test, after harmonic inpainting - tumour core,
                              rim (8-30 px), tumour + rim, and the matched background control of the rim
 Output: outputs/figures/report_revision/fig_refs_deletions.{png,pdf}; copy the PDF to
-        latex/figures/Fig02_refs_deletions.pdf. Needs a GPU (CAM of two checkpoints) and the region cache of
+        latex/Fig02_refs_deletions.pdf (flat manuscript folder). Needs a GPU (CAM of two checkpoints) and the region cache of
         scripts/experiments/run_phase3_inference.py.
 Usage:  python scripts/reporting/make_revision_figures.py
 """
@@ -99,8 +99,8 @@ def fig_refs_deletions():
     cb = fig.colorbar(im, cax=cax)
     cb.ax.tick_params(labelsize=6)
     save(fig, OUT / "fig_refs_deletions")
-    if (ROOT / "latex" / "figures").is_dir():                       # manuscript folder (not in the code release)
-        shutil.copy(OUT / "fig_refs_deletions.pdf", ROOT / "latex" / "figures" / "Fig02_refs_deletions.pdf")
+    if (ROOT / "latex").is_dir():                                   # manuscript folder (not in the code release)
+        shutil.copy(OUT / "fig_refs_deletions.pdf", ROOT / "latex" / "Fig02_refs_deletions.pdf")
     print("slice_id", int(data.slice_id[pick]), "PG", {k: float(v[0]) for k, v in pg.items()}, ref_pg, flush=True)
 
 
