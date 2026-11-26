@@ -1,0 +1,22 @@
+﻿Study,Reported accuracy,Data split (as stated in the abstract)
+[REF-01],0.973,Not stated
+[REF-03],98.70 % (validation),Not stated
+[REF-04],99.06 % (test),Not stated
+[REF-05],99.60 %,Not stated
+[REF-06],99.31 %,Not stated
+[REF-08],98.94 %,Not stated
+[REF-12],98.22 %,Not stated
+[REF-13],99.80 % (augmented Figshare),Not stated
+[REF-15],94.08 %,Not stated
+[REF-17],98.4 %,Not stated
+[REF-20],best 98.04 %; mean 96.69 ± 0.64 %,Not stated
+[REF-22],99.12 %; CV mean 98.77 %,9-fold CV (patient split not stated)
+[REF-23],up to 100 %,Not stated
+[REF-24],95.27 %,Not stated
+[REF-27],99.35 %,Not stated
+[REF-30],99.20 %,Not stated
+[REF-31],99.4 % (patient level),"Patient-wise, stratified 5-fold"
+[REF-32],93.86 % (bilateral filter + augmentation),Patient-wise
+[REF-33],90.36 % (80:20); 85.90 % (5-fold),Patient-wise
+[REF-34],> 98 % image-wise; 5–9 points lower patient-wise,Both compared
+"This work, MA-CAM (proposed)",94.8 ± 1.9 % slice; 94.7 ± 3.7 % patient,"Patient-wise (cvind.mat), 5 folds × 3 seeds; PID-root folds as sensitivity analysis"

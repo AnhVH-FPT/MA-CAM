@@ -1,0 +1,5 @@
+﻿Dataset,Size,Meningioma / Glioma / Pituitary,MRI sequence,Annotation,Role
+Figshare 1512427 (Cheng et al.),"3,064 slices, 233 patients",708 / 1426 / 930,T1-weighted contrast-enhanced,Pixel-wise tumor masks,Training and 5-fold patient-wise CV (cvind.mat)
+"Kaggle Nickparvar, tumor","5,400 images; 3,355 pass pHash audit",250 / 80 / 43 (leakage-free),"Mixed, not documented (T1-CE, T2, FLAIR observed)",Class label only,External classification test: 373 leakage-free images
+"Kaggle Nickparvar, no tumor","1,800 images",–,"Mixed, not documented",Class label only,"No-tumor detection test: 1,565 images"
+Kaggle bounding-box set (Sorour),"5,249 images; 1,079 pass pHash audit",138 / 4 / 17 (leakage-free),"Mixed, not documented",Bounding boxes (YOLO),External localization test: 159 leakage-free images

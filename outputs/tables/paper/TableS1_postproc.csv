@@ -1,0 +1,13 @@
+﻿Model,Score,AURC (%),Failure AUROC
+MA-CAM (MobileNetV3-L),A5: MSP after temperature scaling,1.89 ± 1.27,0.825 ± 0.102
+MA-CAM (MobileNetV3-L),"A6: LR, confidence + 5 explanation features",2.55 ± 1.17,0.761 ± 0.081
+MA-CAM (MobileNetV3-L),"A7: LR, 3 confidence features",1.64 ± 0.83,0.822 ± 0.092
+MA-CAM (MobileNetV3-L),A8: A6 without CAM stability,2.34 ± 0.95,0.771 ± 0.070
+MA-CAM (MobileNetV3-L),"A9: MC dropout, mean MSP",1.65 ± 0.92,0.823 ± 0.103
+MA-CAM (MobileNetV3-L),"A9: MC dropout, −mutual information",1.91 ± 1.69,0.805 ± 0.135
+Baseline (MobileNetV3-L),A5: MSP after temperature scaling,2.45 ± 2.09,0.828 ± 0.073
+Baseline (MobileNetV3-L),"A6: LR, confidence + 5 explanation features",2.52 ± 1.39,0.789 ± 0.088
+Baseline (MobileNetV3-L),"A7: LR, 3 confidence features",2.50 ± 2.10,0.824 ± 0.072
+Baseline (MobileNetV3-L),A8: A6 without CAM stability,2.65 ± 1.30,0.781 ± 0.050
+Baseline (MobileNetV3-L),"A9: MC dropout, mean MSP",2.48 ± 2.10,0.826 ± 0.073
+Baseline (MobileNetV3-L),"A9: MC dropout, −mutual information",2.14 ± 1.94,0.828 ± 0.074

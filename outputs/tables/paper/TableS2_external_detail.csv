@@ -1,0 +1,6 @@
+﻿Model,Recall Meningioma (n = 250) (%),Recall Glioma (n = 80) (%),Recall Pituitary (n = 43) (%),"Acc, copies of the run's training slices (%)","Acc, copies of the run's test slices (%)","Acc, leakage-free (%)"
+Baseline (MobileNetV3-L),69.1 ± 6.9,66.5 ± 4.1,84.5 ± 6.1,98.3 ± 0.7,94.0 ± 2.7,70.3 ± 4.2
+MA-CAM (MobileNetV3-L),77.8 ± 3.4,73.0 ± 3.9,81.7 ± 6.4,98.6 ± 0.6,94.5 ± 2.0,77.2 ± 2.1
+RRR (MobileNetV3-L),75.4 ± 10.4,62.9 ± 6.9,89.5 ± 5.1,96.0 ± 1.9,93.1 ± 3.1,74.4 ± 6.5
+Baseline (EfficientNet-B0),71.5 ± 5.5,67.4 ± 2.2,90.1 ± 6.9,98.6 ± 0.5,94.4 ± 1.5,72.8 ± 3.7
+MA-CAM (EfficientNet-B0),80.9 ± 3.1,71.4 ± 1.9,85.6 ± 5.9,98.7 ± 0.4,95.1 ± 1.6,79.4 ± 2.0

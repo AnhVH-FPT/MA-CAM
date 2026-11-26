@@ -1,0 +1,39 @@
+{
+ "rule": "max val IoU@k among lambda_seg with val Macro-F1 >= baseline - 1.0 pp",
+ "baseline_val_f1": 0.8747379780076457,
+ "lam_seg_star": 1.0,
+ "rows": [
+  {
+   "lam_seg": 0.1,
+   "val_f1": 0.8791037323627519,
+   "val_iou": 0.22787760198116302,
+   "val_pg": 0.4675000011920929,
+   "val_seg_dice": 0.6696881651878357,
+   "eligible": true
+  },
+  {
+   "lam_seg": 0.3,
+   "val_f1": 0.884795294848205,
+   "val_iou": 0.2593417763710022,
+   "val_pg": 0.5274999737739563,
+   "val_seg_dice": 0.6559536457061768,
+   "eligible": true
+  },
+  {
+   "lam_seg": 1.0,
+   "val_f1": 0.8997165532879818,
+   "val_iou": 0.2794819176197052,
+   "val_pg": 0.5649999976158142,
+   "val_seg_dice": 0.6879776120185852,
+   "eligible": true
+  },
+  {
+   "lam_seg": 3.0,
+   "val_f1": 0.9003354918536878,
+   "val_iou": 0.2164808213710785,
+   "val_pg": 0.42500001192092896,
+   "val_seg_dice": 0.7357181310653687,
+   "eligible": true
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+﻿Set,Pass pHash audit (Hamming > 6),Figshare copies found,of which horizontally flipped,Augmented files,Label agreement with matched slice,Copies at NCC > 0.90 / 0.95,Leakage-free images
+Nickparvar (tumor),"3,355","2,982 (88.9 %)","2,825",156,100 %,"2,859 / 2,792",373
+Bounding-box set (tumor),"1,079",920 (85.3 %),920,0,100 %,916 / 903,159
