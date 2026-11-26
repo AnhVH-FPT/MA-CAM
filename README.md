@@ -95,7 +95,7 @@ python scripts/experiments/summarize_baselines.py
 python scripts/experiments/summarize_phase2a.py
 ```
 
-**3. Explanation methods, faithfulness and uncertainty (Secs. 4.2, 4.4 and Supplementary Sec. S7; inference only)**
+**3. Explanation methods, faithfulness and uncertainty (Secs. 4.2, 4.4 and 4.9; inference only)**
 
 ```bash
 python scripts/experiments/run_phase2b_xai.py
@@ -144,22 +144,22 @@ H2_SIZE=512 python -u scripts/experiments/run_slice_cam.py --e9
 python scripts/experiments/stats_cluster.py              # -> outputs/logs/stats_cluster/cluster_tests.csv
 ```
 
-**7b. Reference maps, box targets, non-inferiority sensitivity, equivalence and external detail (Table 4, Supplementary Tables S1-S3 and S5-S6; post hoc, no training)**
+**7b. Reference maps, box targets, non-inferiority sensitivity, equivalence and external detail (Table 4 and Secs. 3.7, 3.8, 4.3, 4.5 and 4.8; post hoc, no training; the complete tables are the CSV files in `outputs/logs/revision_vjcs/`)**
 
 ```bash
 python scripts/experiments/stats_cluster.py              # run first: adds the 90 % intervals used by the TOST
 python -u scripts/experiments/revision_vjcs_analyses.py  # -> outputs/logs/revision_vjcs/*.csv
-python scripts/reporting/make_phase2a_figures.py         # Fig. 3 and Supplementary Fig. S1 (needs a GPU and checkpoints)
+python scripts/reporting/make_phase2a_figures.py         # Fig. 3 and twelve random CAM examples (needs a GPU and checkpoints)
 ```
 
-**7c. Predicted-class and contrastive maps, deletions without dilation (A2) and cross-fitted abstention (Supplementary Tables S7, S8 and S10; post hoc, no training)**
+**7c. Predicted-class and contrastive maps, deletions without dilation (A2) and cross-fitted abstention (Secs. 4.2, 4.4 and 4.9; post hoc, no training; complete tables in `outputs/logs/revision_vjcs/`)**
 
 ```bash
 python -u scripts/experiments/revision_vjcs_p1.py predcam rim_a2   # GPU inference on the stored checkpoints
 python -u scripts/experiments/revision_vjcs_p1.py abstain          # CPU, reads outputs/logs/uncertainty/
 ```
 
-**8. CPU deployment (Supplementary Sec. S8; CPU only, machine idle and on AC power)**
+**8. CPU deployment (Sec. 4.9; CPU only, machine idle and on AC power)**
 
 ```bash
 python -u scripts/deployment/run_phase4.py --all         # INT8 recipe, ONNX export, fidelity, latency
