@@ -13,6 +13,7 @@ outputs/**
 !outputs/**/.gitkeep
 !outputs/tables/paper/*.csv
 !outputs/logs/stats_cluster/cluster_tests.csv
+!outputs/logs/revision_vjcs/*.csv
 !outputs/logs/h2_grid/selection.json
 !outputs/logs/rrr_grid/selection.json
 !outputs/logs/x5090_seg/seg_selection.json

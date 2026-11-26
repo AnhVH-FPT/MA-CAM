@@ -1,0 +1,5 @@
+set,images,total,pHash Figshare duplicate (Hamming <= 6),MD5 duplicate within set (not counted above),pass pHash audit
+Nickparvar,tumour,5400,1996,49,3355
+Nickparvar,no tumour,1800,21,214,1565
+Bounding-box set,tumour,4438,3279,80,1079
+Bounding-box set,no tumour,811,22,329,460

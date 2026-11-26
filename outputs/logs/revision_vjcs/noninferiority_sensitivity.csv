@@ -1,0 +1,25 @@
+family,comparison,method,effect_pp,lower_95_pp,lower_975_pp,declared_level,NI_d2_at_95,NI_d2_at_975,NI_d1_at_95,NI_d1_at_975
+RTX 4090 per seed (Table 7),"MNv3-L, cvind folds, seed 0","patient bootstrap 10,000x",1.4532395194508219,0.14061435484153176,-0.11186666894507091,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"MNv3-L, cvind folds, seed 1","patient bootstrap 10,000x",0.16195703038377474,-0.9526669240553963,-1.1760682777135207,97.5 % (post hoc margin),True,True,True,False
+RTX 4090 per seed (Table 7),"MNv3-L, cvind folds, seed 2","patient bootstrap 10,000x",0.4211349736451542,-0.5593412277411092,-0.7683953322291969,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"MNv3-L, PID-root folds, seed 0","patient bootstrap 10,000x",-0.05245576490018333,-1.3191292346165693,-1.5756194734010662,97.5 % (post hoc margin),True,True,False,False
+RTX 4090 per seed (Table 7),"MNv3-L, PID-root folds, seed 1","patient bootstrap 10,000x",0.7181579128841764,-0.5940365095844767,-0.8373163036339264,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"MNv3-L, PID-root folds, seed 2","patient bootstrap 10,000x",0.7944925254291135,-0.21981719678743683,-0.42815349705177996,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"EffB0, cvind folds, seed 0","patient bootstrap 10,000x",0.821087363737727,-0.04916655793549274,-0.19803806997571782,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"EffB0, cvind folds, seed 1","patient bootstrap 10,000x",1.2338674631131252,0.23906484163289443,0.04119093405827917,97.5 % (post hoc margin),True,True,True,True
+RTX 4090 per seed (Table 7),"EffB0, cvind folds, seed 2","patient bootstrap 10,000x",-0.559798730818839,-1.578062984524975,-1.7820395809421536,97.5 % (post hoc margin),True,True,False,False
+RTX 5090 run level,E1: MA-CAM vs Baseline (MNv3-L),one-sided t over 10 seed means,0.5516750858314279,0.1887983941875293,0.10386628333431469,95 % (pre-declared),True,True,True,True
+RTX 5090 run level,E4: MA-CAM vs Baseline (ResNet-50),one-sided t over 5 seed means,0.895740023112317,0.40498578854535217,0.2565983168894552,95 % (pre-declared),True,True,True,True
+RTX 5090 run level,"E9: MA-CAM vs Baseline (MNv3-L, 512 px)",one-sided t over 3 seed means,-0.005957579733554634,-1.1577768018714758,-1.7031844953915691,95 % (pre-declared),True,True,False,False
+RTX 5090 run level,"E9: MA-CAM vs Baseline (ResNet-50, 512 px)",one-sided t over 3 seed means,-0.13513870901183575,-1.9209642598933863,-2.7665856699334834,95 % (pre-declared),True,False,False,False
+RTX 5090 run level,E6: boxes 100% vs Baseline (MNv3-L),one-sided t over 5 seed means,1.1147204151110324,0.7802145833690496,0.6790713407230757,95 % (pre-declared),True,True,True,True
+RTX 4090 patient cluster,MA-CAM vs Baseline (MobileNetV3-L),"patient-cluster bootstrap 10,000x",0.6787771744932503,-0.0707243017769318,-0.2325675629948463,95 % (post hoc analysis),True,True,True,True
+RTX 4090 patient cluster,MA-CAM vs Baseline (EfficientNet-B0),"patient-cluster bootstrap 10,000x",0.4983853653440044,-0.2174531638923133,-0.3492061543883317,95 % (post hoc analysis),True,True,True,True
+RTX 4090 patient cluster,RRR vs Baseline (MobileNetV3-L),"patient-cluster bootstrap 10,000x",-0.7550387668132874,-1.444307403559992,-1.579090218806814,95 % (post hoc analysis),True,True,False,False
+RTX 5090 patient cluster,"E1: MA-CAM vs Baseline, seeds 0-9","patient-cluster bootstrap 10,000x",0.5739927855323612,0.0830802485342343,-0.0115884161583459,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E6: boxes 100% vs Baseline,"patient-cluster bootstrap 10,000x",1.1159538118885926,0.55345995461409,0.4561646433691225,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E7: shifted masks vs Baseline,"patient-cluster bootstrap 10,000x",-0.0651885415837161,-0.4577080385483164,-0.5350768717672739,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E3: MA-CAM vs multi-task segmentation,"patient-cluster bootstrap 10,000x",0.0054482692889612,-0.6311639891320512,-0.7681658040054427,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E4: MA-CAM vs Baseline (ResNet-50),"patient-cluster bootstrap 10,000x",0.94483070480895,0.3847774214368866,0.2812318703735353,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E9 (512 px): MA-CAM vs Baseline (MobileNetV3-L),"patient-cluster bootstrap 10,000x",-0.0226113566049105,-0.6021748180513196,-0.7306567347443351,95 % (post hoc analysis),True,True,True,True
+RTX 5090 patient cluster,E9 (512 px): MA-CAM vs Baseline (ResNet-50),"patient-cluster bootstrap 10,000x",-0.1751118176083347,-0.9822599770782128,-1.1681452771900234,95 % (post hoc analysis),True,True,True,False

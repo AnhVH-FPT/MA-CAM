@@ -1,0 +1,4 @@
+subset,passed,ncc_or_aug_copy,leakage_free
+bbox_tumour,1079,920,159
+nick_notumour,1565,0,1565
+nick_tumour,3355,2982,373

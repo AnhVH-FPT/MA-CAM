@@ -127,7 +127,8 @@ def compare(family, name, A, B, metrics=("pg", "iou", "f1")):
         out[m] = boot
         ROWS.append(dict(family=family, comparison=name, metric={"pg": "CAM Pointing Game", "iou": "CAM IoU@k"}[m],
                          n_patients=cl.P, n_slices=len(A[0]), seeds=len(A), effect_pp=100 * e, ci_low=100 * lo,
-                         ci_high=100 * hi, ni_lower_95=np.nan, noninferior=np.nan, p_perm=p))
+                         ci_high=100 * hi, ni_lower_95=np.nan, noninferior=np.nan, p_perm=p,
+                         ci90_low=100 * lo1, ci90_high=100 * np.percentile(boot, 95)))  # TOST (revision 26/11/2026)
     return out
 
 

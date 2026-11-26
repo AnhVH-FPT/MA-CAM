@@ -9,7 +9,10 @@ Output: outputs/figures/report_phase2/
   fig2_xai_paired.png         IoU@k, Pointing Game, EBPG per model: fold means (dots) and mean +- std
   fig3_tradeoff.png           test Macro-F1 vs IoU@k: the 5 Phase 1 baselines, H2 and RRR (one GPU)
   fig4_cam_examples.png       true-class CAM of baseline / H2 / RRR (MobileNetV3-Large, fold 1, seed 0) on
-                              one test slice per class, tumour outline in white (needs a CUDA GPU)
+                              one test slice per class (median tumour area of the class), tumour outline in
+                              white, cyan cross = hottest pixel (Pointing Game), shared colour bar (needs a GPU)
+  fig4b_cam_random.png        same models, 4 test slices per class drawn at random (numpy seed 0), with the
+                              Pointing Game hit / miss of each map (revision 26/11/2026; needs a GPU)
 Usage:  python scripts/reporting/make_phase2a_figures.py [--no-cam]
 """
 import argparse
@@ -177,12 +180,55 @@ def fig_tradeoff():
     save(fig, OUT / "fig3_tradeoff")
 
 
+def _cam_models(data, pick, cols):
+    import torch
+    from src.models.baselines.backbones import build_model
+    from src.models.h2.h2_model import H2Model
+    from src.xai.metrics.localization import cam_maps, slice_metrics
+
+    maps, pg = {}, {}
+    x, y, t, _ = data.batch(pick)
+    for title, grp, meth in cols:
+        m = (H2Model("mobilenetv3_large", pretrained=False) if meth == "h2"
+             else build_model("mobilenetv3_large", pretrained=False))
+        sd = torch.load(ROOT / "outputs" / "checkpoints" / grp / "mobilenetv3_large" / "main_f1_s0" / "best_model.pt",
+                        map_location="cpu", weights_only=False)["model_state"]
+        m.load_state_dict(sd)
+        m = m.to(data.device).eval()
+        cam = cam_maps(m, x, y)
+        maps[title] = cam.cpu().numpy()
+        pg[title] = slice_metrics(cam, t)["pg"]
+    return x[:, 0].cpu().numpy(), t[:, 0].cpu().numpy(), maps, pg
+
+
+def _overlay(ax, img, cam, tumor, hit=None):
+    cm = cam / (cam.max() + 1e-8)                       # each map scaled to its own maximum
+    ax.imshow(img, cmap="gray")
+    im = ax.imshow(cm, cmap="inferno", alpha=0.55, vmin=0, vmax=1)
+    ax.contour(tumor, levels=[0.5], colors="white", linewidths=0.9)
+    r, c = np.unravel_index(np.argmax(cam), cam.shape)
+    ax.plot(c, r, marker="+", color=OI["sky"], ms=9, mew=1.6)
+    if hit is not None:
+        ax.text(4, 14, "hit" if hit else "miss", color="white", fontsize=7, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.15", fc=OI["green"] if hit else OI["vermillion"], ec="none"))
+    return im
+
+
+def _clean(axes):
+    for ax in axes.flat:
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_visible(False)
+
+
+COLS = [("Baseline", "baselines_4090", "ce"), ("MA-CAM (proposed)", "h2", "h2"), ("RRR", "rrr", "rrr")]
+NAMES = ["Meningioma", "Glioma", "Pituitary"]
+
+
 def fig_cam():
     import torch
     from src.datasets.h2_data import H2Data
-    from src.models.baselines.backbones import build_model
-    from src.models.h2.h2_model import H2Model
-    from src.xai.metrics.localization import cam_maps
 
     data = H2Data("main")
     test = data.indices(1, "test")
@@ -191,40 +237,51 @@ def fig_cam():
     for c in range(3):                       # per class: the test slice with the median tumour area
         ii = np.flatnonzero(data.labels_np[test] == c)
         pick.append(test[ii[np.argsort(tum[ii])[len(ii) // 2]]])
-    cols = [("Baseline", "baselines_4090", "ce"), ("MA-CAM (proposed)", "h2", "h2"), ("RRR", "rrr", "rrr")]
-    maps = {}
-    for title, grp, meth in cols:
-        m = H2Model("mobilenetv3_large", pretrained=False) if meth == "h2" else \
-            build_model("mobilenetv3_large", pretrained=False)
-        sd = torch.load(ROOT / "outputs" / "checkpoints" / grp / "mobilenetv3_large" / "main_f1_s0" / "best_model.pt",
-                        map_location="cpu", weights_only=False)["model_state"]
-        m.load_state_dict(sd)
-        m = m.to(data.device).eval()
-        x, y, *_ = data.batch(pick)
-        maps[title] = cam_maps(m, x, y).cpu().numpy()
-    x, _, t, _ = data.batch(pick)
-    x, t = x[:, 0].cpu().numpy(), t[:, 0].cpu().numpy()
-    names = ["Meningioma", "Glioma", "Pituitary"]
+    x, t, maps, _ = _cam_models(data, pick, COLS)
     fig, axes = plt.subplots(3, 4, figsize=(8.4, 6.6))
     for r in range(3):
         axes[r, 0].imshow(x[r], cmap="gray")
         axes[r, 0].contour(t[r], levels=[0.5], colors=OI["yellow"], linewidths=1.0)
-        axes[r, 0].set_ylabel(names[r], fontweight="bold")
-        for j, (title, *_) in enumerate(cols, start=1):
-            cm = maps[title][r]
-            cm = cm / (cm.max() + 1e-8)
-            axes[r, j].imshow(x[r], cmap="gray")
-            axes[r, j].imshow(cm, cmap="inferno", alpha=0.55, vmin=0, vmax=1)
-            axes[r, j].contour(t[r], levels=[0.5], colors="white", linewidths=0.9)
+        axes[r, 0].set_ylabel(NAMES[r], fontweight="bold")
+        for j, (title, *_) in enumerate(COLS, start=1):
+            im = _overlay(axes[r, j], x[r], maps[title][r], t[r])
     for j, ttl in enumerate(["Image + tumor mask", "Baseline", "MA-CAM (proposed)", "RRR"]):
         axes[0, j].set_title(ttl, loc="center")
-    for ax in axes.flat:
-        ax.set_xticks([])
-        ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_visible(False)
-    fig.tight_layout()
+    _clean(axes)
+    fig.tight_layout(rect=(0, 0, 0.93, 1))
+    cax = fig.add_axes((0.94, 0.25, 0.015, 0.5))
+    cb = fig.colorbar(im, cax=cax)
+    cb.set_label("CAM / its maximum", fontsize=8)
+    cb.ax.tick_params(labelsize=7)
     save(fig, OUT / "fig4_cam_examples")
+
+
+def fig_cam_random(n_per_class=4):
+    from src.datasets.h2_data import H2Data
+
+    data = H2Data("main")
+    test = np.asarray(data.indices(1, "test"))
+    rng = np.random.default_rng(0)
+    pick = []
+    for c in range(3):
+        ii = np.flatnonzero(data.labels_np[test] == c)
+        pick += list(test[np.sort(rng.choice(ii, n_per_class, replace=False))])
+    cols = [c for c in COLS if c[0] != "RRR"]
+    x, t, maps, pg = _cam_models(data, pick, cols)
+    n = len(pick)
+    fig, axes = plt.subplots(len(cols), n, figsize=(1.0 * n, 1.15 * len(cols) + 0.4))
+    for j in range(n):
+        for i, (title, *_) in enumerate(cols):
+            im = _overlay(axes[i, j], x[j], maps[title][j], t[j], hit=bool(pg[title][j]))
+        axes[0, j].set_title(NAMES[j // n_per_class][:4] + ".", fontsize=7)
+    for i, (title, *_) in enumerate(cols):
+        axes[i, 0].set_ylabel(title.replace(" (proposed)", ""), fontsize=8, fontweight="bold")
+    _clean(axes)
+    fig.tight_layout(rect=(0, 0, 0.95, 1), w_pad=0.1, h_pad=0.2)
+    cax = fig.add_axes((0.955, 0.2, 0.01, 0.6))
+    cb = fig.colorbar(im, cax=cax)
+    cb.ax.tick_params(labelsize=6)
+    save(fig, OUT / "fig4b_cam_random")
 
 
 def main():
@@ -237,6 +294,7 @@ def main():
     fig_tradeoff()
     if not a.no_cam:
         fig_cam()
+        fig_cam_random()
     print("figures written to", OUT.relative_to(ROOT))
 
 

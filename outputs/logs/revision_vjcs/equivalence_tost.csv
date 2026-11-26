@@ -1,0 +1,8 @@
+comparison,unit,effect_pp,ci90_low,ci90_high,margin_pp,p_tost,equivalent
+"A2 - A3 (CAM PG, RTX 4090)","15 (fold, seed) pairs, paired t",-0.08354425430297852,-1.721320055932562,1.554231547326605,2.0,0.029192791243677157,True
+"A3_nowarmup - A3 (CAM PG, RTX 4090)","15 (fold, seed) pairs, paired t",-0.08668263753255208,-1.846833793159282,1.673468518094178,2.0,0.03810376857086508,True
+"A3_cam8 - A3 (CAM PG, RTX 4090)","15 (fold, seed) pairs, paired t",-0.12560327847798666,-1.5530965196402151,1.301889962684242,2.0,0.018229763836308956,True
+"E2: masks 10% vs all masks (CAM PG, RTX 5090)","233 patients, cluster bootstrap",-3.5052218306663767,-4.368997564262652,-2.6627872415853475,2.0,,False
+"E2: masks 25% vs all masks (CAM PG, RTX 5090)","233 patients, cluster bootstrap",-1.161879832630213,-1.9181816786556756,-0.4105728076206318,2.0,,True
+"E6: boxes 100% vs masks 100% (CAM PG, RTX 5090)","233 patients, cluster bootstrap",0.1240208973577999,-0.5126583390232398,0.7673900203920182,2.0,,True
+"E6: boxes 25% vs masks 25% (CAM PG, RTX 5090)","233 patients, cluster bootstrap",0.5809398684115696,-0.2740709993870394,1.3867216100754427,2.0,,True

@@ -47,7 +47,7 @@ Files shipped in `data/processed/`:
 | `external/nickparvar_index.csv`, `external/sorour_bbox_index.csv` | first (perceptual-hash) audit of the two Kaggle sets |
 | `external/ext_strict.csv` | the overlap audit of both Kaggle sets; `eligible_strict = True` marks the 373 + 159 leakage-free tumor images and the 1,565 no-tumor images |
 
-`outputs/tables/paper/*.csv` and `outputs/logs/stats_cluster/cluster_tests.csv` hold the numbers reported in the paper (`TableS4_all_statistical_tests.csv` lists every run-level test). The hyperparameter selections are in `outputs/logs/h2_grid/selection.json` (MA-CAM), `outputs/logs/rrr_grid/selection.json` (RRR) and `outputs/logs/x5090_seg/seg_selection.json` (multi-task control).
+`outputs/tables/paper/*.csv`, `outputs/logs/stats_cluster/cluster_tests.csv` and `outputs/logs/revision_vjcs/*.csv` hold the numbers reported in the paper (`TableS4_all_statistical_tests.csv` lists every run-level test). The hyperparameter selections are in `outputs/logs/h2_grid/selection.json` (MA-CAM), `outputs/logs/rrr_grid/selection.json` (RRR) and `outputs/logs/x5090_seg/seg_selection.json` (multi-task control).
 
 ## Installation
 
@@ -95,7 +95,7 @@ python scripts/experiments/summarize_baselines.py
 python scripts/experiments/summarize_phase2a.py
 ```
 
-**3. Explanation methods, faithfulness and uncertainty (Secs. 4.2, 4.4 and Appendix A; inference only)**
+**3. Explanation methods, faithfulness and uncertainty (Secs. 4.2, 4.4 and Supplementary Sec. S7; inference only)**
 
 ```bash
 python scripts/experiments/run_phase2b_xai.py
@@ -144,7 +144,22 @@ H2_SIZE=512 python -u scripts/experiments/run_slice_cam.py --e9
 python scripts/experiments/stats_cluster.py              # -> outputs/logs/stats_cluster/cluster_tests.csv
 ```
 
-**8. CPU deployment (Appendix B; CPU only, machine idle and on AC power)**
+**7b. Reference maps, box targets, non-inferiority sensitivity, equivalence and external detail (Table 4, Supplementary Tables S1-S3 and S5-S6; post hoc, no training)**
+
+```bash
+python scripts/experiments/stats_cluster.py              # run first: adds the 90 % intervals used by the TOST
+python -u scripts/experiments/revision_vjcs_analyses.py  # -> outputs/logs/revision_vjcs/*.csv
+python scripts/reporting/make_phase2a_figures.py         # Fig. 3 and Supplementary Fig. S1 (needs a GPU and checkpoints)
+```
+
+**7c. Predicted-class and contrastive maps, deletions without dilation (A2) and cross-fitted abstention (Supplementary Tables S7, S8 and S10; post hoc, no training)**
+
+```bash
+python -u scripts/experiments/revision_vjcs_p1.py predcam rim_a2   # GPU inference on the stored checkpoints
+python -u scripts/experiments/revision_vjcs_p1.py abstain          # CPU, reads outputs/logs/uncertainty/
+```
+
+**8. CPU deployment (Supplementary Sec. S8; CPU only, machine idle and on AC power)**
 
 ```bash
 python -u scripts/deployment/run_phase4.py --all         # INT8 recipe, ONNX export, fidelity, latency
