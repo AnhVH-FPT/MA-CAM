@@ -269,16 +269,21 @@ def fig_cam_random(n_per_class=4):
     cols = [c for c in COLS if c[0] != "RRR"]
     x, t, maps, pg = _cam_models(data, pick, cols)
     n = len(pick)
-    fig, axes = plt.subplots(len(cols), n, figsize=(1.0 * n, 1.15 * len(cols) + 0.4))
+    per_row = n // 2                    # two blocks of 6 slices, each block: one row per model
+    nr = 2 * len(cols)
+    fig, axes = plt.subplots(nr, per_row, figsize=(1.32 * per_row, 1.4 * nr + 0.2))
     for j in range(n):
+        blk, col = divmod(j, per_row)
         for i, (title, *_) in enumerate(cols):
-            im = _overlay(axes[i, j], x[j], maps[title][j], t[j], hit=bool(pg[title][j]))
-        axes[0, j].set_title(NAMES[j // n_per_class][:4] + ".", fontsize=7)
-    for i, (title, *_) in enumerate(cols):
-        axes[i, 0].set_ylabel(title.replace(" (proposed)", ""), fontsize=8, fontweight="bold")
+            ax = axes[blk * len(cols) + i, col]
+            im = _overlay(ax, x[j], maps[title][j], t[j], hit=bool(pg[title][j]))
+        axes[blk * len(cols), col].set_title(NAMES[j // n_per_class], fontsize=7)
+    for blk in range(2):
+        for i, (title, *_) in enumerate(cols):
+            axes[blk * len(cols) + i, 0].set_ylabel(title.replace(" (proposed)", ""), fontsize=8, fontweight="bold")
     _clean(axes)
-    fig.tight_layout(rect=(0, 0, 0.95, 1), w_pad=0.1, h_pad=0.2)
-    cax = fig.add_axes((0.955, 0.2, 0.01, 0.6))
+    fig.tight_layout(rect=(0, 0, 0.94, 1), w_pad=0.1, h_pad=0.3)
+    cax = fig.add_axes((0.945, 0.3, 0.012, 0.4))
     cb = fig.colorbar(im, cax=cax)
     cb.ax.tick_params(labelsize=6)
     save(fig, OUT / "fig4b_cam_random")

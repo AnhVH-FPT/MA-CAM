@@ -149,7 +149,8 @@ python scripts/experiments/stats_cluster.py              # -> outputs/logs/stats
 ```bash
 python scripts/experiments/stats_cluster.py              # run first: adds the 90 % intervals used by the TOST
 python -u scripts/experiments/revision_vjcs_analyses.py  # -> outputs/logs/revision_vjcs/*.csv
-python scripts/reporting/make_phase2a_figures.py         # Fig. 3 and twelve random CAM examples (needs a GPU and checkpoints)
+python scripts/reporting/make_phase2a_figures.py         # Figs. 4 and 5: CAM examples, twelve random slices (GPU + checkpoints)
+python scripts/reporting/make_revision_figures.py        # Fig. 3: reference maps and deletion regions (GPU + checkpoints)
 ```
 
 **7c. Predicted-class and contrastive maps, deletions without dilation (A2) and cross-fitted abstention (Secs. 4.2, 4.4 and 4.9; post hoc, no training; complete tables in `outputs/logs/revision_vjcs/`)**
