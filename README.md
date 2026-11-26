@@ -2,7 +2,7 @@
 
 Code for the paper
 
-> H. A. Vu, *Mask-Aligned Class Activation Maps for Brain Tumor MRI: A Controlled Evaluation of Localization, Annotation Cost, and Reliability*, submitted to the Vietnam Journal of Computer Science.
+> Ha Anh Vu, *Mask-Aligned Class Activation Maps for Brain Tumor MRI: A Controlled Evaluation of Localization, Annotation Cost, and Reliability*, submitted to the Vietnam Journal of Computer Science.
 
 MA-CAM is a training loss for CNN classifiers that end in global average pooling. In such a classifier the class activation map (CAM) of class *y* is exactly `W_y^T F`, so it can be trained directly: MA-CAM penalizes the share of positive true-class CAM energy that falls outside the dilated tumor mask, at two resolutions (8×8 and 16×16). Inference needs no mask and no extra pass.
 
