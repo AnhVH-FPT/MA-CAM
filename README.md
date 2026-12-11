@@ -1,8 +1,11 @@
 # MA-CAM: Mask-Aligned Class Activation Maps for Brain Tumor MRI
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.16849-b31b1b.svg)](https://arxiv.org/abs/2612.16849)
+[![Hugging Face Papers](https://img.shields.io/badge/%F0%9F%A4%97%20Paper-2612.16849-yellow.svg)](https://huggingface.co/papers/2612.16849)
+
 Code for the paper
 
-> Ha Anh Vu, *Mask-Aligned Class Activation Maps for Brain Tumor MRI: A Controlled Evaluation of Localization, Annotation Cost, and Reliability*, submitted to the Vietnam Journal of Computer Science.
+> Ha Anh Vu, *Mask-Aligned Class Activation Maps for Brain Tumor MRI: A Controlled Evaluation of Localization, Annotation Cost, and Reliability*, arXiv:2612.16849, 2026 ([arXiv](https://arxiv.org/abs/2612.16849) · [PDF](https://arxiv.org/pdf/2612.16849) · [Hugging Face](https://huggingface.co/papers/2612.16849)). Submitted to the Vietnam Journal of Computer Science.
 
 MA-CAM is a training loss for CNN classifiers that end in global average pooling. In such a classifier the class activation map (CAM) of class *y* is exactly `W_y^T F`, so it can be trained directly: MA-CAM penalizes the share of positive true-class CAM energy that falls outside the dilated tumor mask, at two resolutions (8×8 and 16×16). Inference needs no mask and no extra pass.
 
@@ -179,14 +182,16 @@ python scripts/deployment/run_phase4.py --summarize
 
 ## Citation
 
-If you use this code, please cite the paper (full reference to be added after publication):
+If you use this code, please cite the paper (the journal reference will be added after publication):
 
 ```bibtex
-@article{vu_macam,
-  author  = {Vu, Ha Anh},
-  title   = {Mask-Aligned Class Activation Maps for Brain Tumor {MRI}: A Controlled Evaluation of Localization, Annotation Cost, and Reliability},
-  journal = {Vietnam Journal of Computer Science},
-  note    = {Submitted}
+@misc{vu2026macam,
+  author        = {Vu, Ha Anh},
+  title         = {Mask-Aligned Class Activation Maps for Brain Tumor {MRI}: A Controlled Evaluation of Localization, Annotation Cost, and Reliability},
+  year          = {2026},
+  eprint        = {2612.16849},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.16849}
 }
 ```
 
